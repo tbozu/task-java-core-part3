@@ -52,7 +52,35 @@ public class Ex3 {
     }
 
     public void countNamesWithA (){
-        
+        List<String> memberNames = new ArrayList<>();
+        memberNames.add("Amitabh");
+        memberNames.add("Shekhar");
+        memberNames.add("Aman");
+        memberNames.add("Rahul");
+        memberNames.add("Shahrukh");
+        memberNames.add("Abibaba");
+        memberNames.add("Salman");
+        memberNames.add("Yana");
+        memberNames.add("Lokesh");
+        Stream<String> stringStream = memberNames.stream()
+                .filter(s->s.startsWith("A") || s.startsWith("a"));
+        long countNumberOfNames = stringStream.count();
+        System.out.println("Number of names with A letter"+ countNumberOfNames);
+    }
+
+    public void findFirstLetterL(){
+        List<String> memberNames = new ArrayList<>();
+        memberNames.add("Amitabh");
+        memberNames.add("Shekhar");
+        memberNames.add("Aman");
+        memberNames.add("Rahul");
+        memberNames.add("Shahrukh");
+        memberNames.add("Abibaba");
+        memberNames.add("Salman");
+        memberNames.add("Yana");
+        memberNames.add("Lokesh");
+        Stream<String> stringStream = memberNames.stream().filter(s->s.startsWith("L"));
+        stringStream.forEach(System.out::println);
     }
 
 }
