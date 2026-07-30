@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 
 public class Ex3 {
 
-    public void Ex3Part1(){
+    public List<String> Ex3Part1(){
         List<String> memberNames = new ArrayList<>();
         memberNames.add("Amitabh");
         memberNames.add("Shekhar");
@@ -22,13 +22,14 @@ public class Ex3 {
 
 
         Stream<String> stringStream = memberNames.stream()
-                .filter(name->name.startsWith("A")).filter(nameLenght-> nameLenght.length()>5)
+                .filter(name->name.startsWith("A") || name.startsWith("a")).filter(nameLenght-> nameLenght.length()>5)
                 .map(String::toLowerCase)
                 .sorted(Comparator.naturalOrder());
-        stringStream.forEach(System.out::println);
+        List<String> listNames = stringStream.toList();
+        return listNames;
     }
 
-    public void Ex3Part2(){
+    public Boolean Ex3Part2(){
         List<String> memberNames = new ArrayList<>();
         memberNames.add("Amitabh");
         memberNames.add("Shekhar");
@@ -47,11 +48,10 @@ public class Ex3 {
         boolean matchNamesWithH = memberNames.stream()
                 .noneMatch((s-> s.contains("H") || s.contains("h")));
 
-        System.out.println("name contains s"+ matchNamesWithS);
-        System.out.println("name contains h"+ matchNamesWithH);
+        return matchNamesWithH && matchNamesWithS;
     }
 
-    public void countNamesWithA (){
+    public long countNamesWithA (){
         List<String> memberNames = new ArrayList<>();
         memberNames.add("Amitabh");
         memberNames.add("Shekhar");
@@ -64,11 +64,10 @@ public class Ex3 {
         memberNames.add("Lokesh");
         Stream<String> stringStream = memberNames.stream()
                 .filter(s->s.startsWith("A") || s.startsWith("a"));
-        long countNumberOfNames = stringStream.count();
-        System.out.println("Number of names with A letter"+ countNumberOfNames);
+        return stringStream.count();
     }
 
-    public void findFirstLetterL(){
+    public List<String> findFirstLetterL(){
         List<String> memberNames = new ArrayList<>();
         memberNames.add("Amitabh");
         memberNames.add("Shekhar");
@@ -80,7 +79,8 @@ public class Ex3 {
         memberNames.add("Yana");
         memberNames.add("Lokesh");
         Stream<String> stringStream = memberNames.stream().filter(s->s.startsWith("L"));
-        stringStream.forEach(System.out::println);
+        List<String> stringList = stringStream.toList();
+        return stringList;
     }
 
 }
