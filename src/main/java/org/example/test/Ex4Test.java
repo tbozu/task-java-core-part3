@@ -1,6 +1,6 @@
 package org.example.test;
 
-import org.example.Ex4;
+import org.example.stream.Ex4;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
